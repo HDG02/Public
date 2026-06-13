@@ -1,0 +1,28 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head"><h1>🍚 식단 수정</h1></div>
+
+<form action="/meals/<%= meal._id %>?_method=PUT" method="POST" class="form-card">
+  <label>음식 이름 <span class="req">*</span>
+    <input type="text" name="food" value="<%= meal.food %>" required>
+  </label>
+  <label>끼니
+    <select name="mealType">
+      <% ['아침','점심','저녁','간식'].forEach(t => { %>
+        <option value="<%= t %>" <%= meal.mealType === t ? 'selected' : '' %>><%= t %></option>
+      <% }); %>
+    </select>
+  </label>
+  <label>먹은 날짜
+    <input type="date" name="eatenAt" value="<%= new Date(meal.eatenAt).toISOString().slice(0,10) %>">
+  </label>
+  <label>메모
+    <textarea name="memo" rows="2"><%= meal.memo || '' %></textarea>
+  </label>
+  <div class="form-actions">
+    <a href="/meals" class="btn btn-cancel">취소</a>
+    <button type="submit" class="btn btn-primary">수정 완료</button>
+  </div>
+</form>
+
+<%- include('../partials/_footer') %>

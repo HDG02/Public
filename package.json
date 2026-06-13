@@ -1,0 +1,21 @@
+{
+  "name": "health-log",
+  "version": "1.0.0",
+  "description": "식단과 운동을 기록하는 데이터베이스 기반 웹 서비스",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-async-handler": "^1.2.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.4.0",
+    "ejs": "^3.1.10"
+  }
+}

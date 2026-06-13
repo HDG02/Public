@@ -1,0 +1,40 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head">
+  <h1>💪 운동 기록</h1>
+  <a href="/exercises/add" class="btn btn-primary">+ 운동 추가</a>
+</div>
+
+<% if (exercises.length === 0) { %>
+  <p class="empty">아직 기록된 운동이 없습니다. 첫 운동을 추가해 보세요!</p>
+<% } else { %>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>날짜</th>
+      <th>운동</th>
+      <th>수행량</th>
+      <th>메모</th>
+      <th>관리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% exercises.forEach(ex => { %>
+    <tr>
+      <td><%= new Date(ex.performedAt).toLocaleDateString('ko-KR') %></td>
+      <td><%= ex.name %></td>
+      <td><strong><%= ex.amount %></strong> <%= ex.unit %></td>
+      <td class="memo"><%= ex.memo || '-' %></td>
+      <td class="actions">
+        <a href="/exercises/<%= ex._id %>" class="btn btn-edit">수정</a>
+        <form action="/exercises/<%= ex._id %>?_method=DELETE" method="POST" onsubmit="return confirm('삭제하시겠습니까?');">
+          <button type="submit" class="btn btn-delete">삭제</button>
+        </form>
+      </td>
+    </tr>
+    <% }); %>
+  </tbody>
+</table>
+<% } %>
+
+<%- include('../partials/_footer') %>

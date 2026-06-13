@@ -1,0 +1,29 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head"><h1>🍚 식단 추가</h1></div>
+
+<form action="/meals/add" method="POST" class="form-card">
+  <label>음식 이름 <span class="req">*</span>
+    <input type="text" name="food" placeholder="예: 닭가슴살 샐러드" required>
+  </label>
+  <label>끼니
+    <select name="mealType">
+      <option value="아침">아침</option>
+      <option value="점심">점심</option>
+      <option value="저녁">저녁</option>
+      <option value="간식">간식</option>
+    </select>
+  </label>
+  <label>먹은 날짜
+    <input type="date" name="eatenAt">
+  </label>
+  <label>메모
+    <textarea name="memo" rows="2" placeholder="간단한 메모 (선택)"></textarea>
+  </label>
+  <div class="form-actions">
+    <a href="/meals" class="btn btn-cancel">취소</a>
+    <button type="submit" class="btn btn-primary">저장</button>
+  </div>
+</form>
+
+<%- include('../partials/_footer') %>

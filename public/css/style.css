@@ -1,0 +1,127 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green: #2e9e6b;
+  --green-dark: #25805a;
+  --orange: #e8833a;
+  --bg: #f4f6f5;
+  --text: #2a2f2c;
+  --line: #e1e6e3;
+}
+
+body {
+  font-family: -apple-system, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* 헤더 */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 1.25rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.site-header nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+}
+.site-header nav a:hover { color: var(--green); }
+
+/* 레이아웃 */
+.container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+
+/* 홈 */
+.hero { text-align: center; margin: 16px 0 32px; }
+.hero h1 { font-size: 1.7rem; margin-bottom: 8px; }
+.hero p { color: #5b6360; }
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.menu-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 26px 22px; text-decoration: none; color: var(--text);
+  transition: transform .12s, box-shadow .12s;
+}
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.07); }
+.menu-card .emoji { font-size: 2.4rem; }
+.menu-card h2 { font-size: 1.2rem; margin: 8px 0 4px; }
+.menu-card p { color: #5b6360; font-size: .92rem; }
+.menu-card .go { display: inline-block; margin-top: 12px; font-weight: 600; }
+.menu-card.meal .go { color: var(--green); }
+.menu-card.exercise .go { color: var(--orange); }
+
+/* 페이지 헤더 */
+.page-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.page-head h1 { font-size: 1.4rem; }
+
+/* 버튼 */
+.btn {
+  display: inline-block; padding: 8px 16px; border-radius: 8px;
+  text-decoration: none; font-size: .9rem; font-weight: 600;
+  border: none; cursor: pointer;
+}
+.btn-primary { background: var(--green); color: #fff; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-edit { background: #eef3f0; color: var(--green-dark); padding: 6px 12px; }
+.btn-delete { background: #fbecea; color: #c0392b; padding: 6px 12px; }
+.btn-cancel { background: #eceeed; color: #555; }
+
+/* 테이블 */
+.data-table {
+  width: 100%; border-collapse: collapse; background: #fff;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.data-table th {
+  background: var(--green); color: #fff; padding: 12px; text-align: left; font-size: .9rem;
+}
+.data-table td { padding: 12px; border-top: 1px solid var(--line); font-size: .92rem; }
+.data-table tr:hover td { background: #f9fbfa; }
+.badge {
+  background: #eef3f0; color: var(--green-dark);
+  padding: 2px 10px; border-radius: 20px; font-size: .82rem; font-weight: 600;
+}
+.memo { color: #6b7270; }
+.actions { display: flex; gap: 6px; align-items: center; }
+.actions form { display: inline; }
+.empty { text-align: center; color: #8a918e; padding: 50px 0; }
+
+/* 폼 */
+.form-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; flex-direction: column; gap: 16px;
+}
+.form-card label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; }
+.form-card input, .form-card select, .form-card textarea {
+  padding: 10px 12px; border: 1px solid #cdd4d0; border-radius: 8px;
+  font-size: .95rem; font-family: inherit;
+}
+.form-card input:focus, .form-card select:focus, .form-card textarea:focus {
+  outline: none; border-color: var(--green);
+}
+.req { color: #c0392b; }
+.row { display: flex; gap: 14px; }
+.row label { flex: 1; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+
+/* 푸터 */
+.site-footer {
+  text-align: center; padding: 24px; color: #9aa19e; font-size: .85rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .data-table { font-size: .85rem; }
+  .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; }
+}

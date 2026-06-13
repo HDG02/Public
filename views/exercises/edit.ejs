@@ -1,0 +1,33 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head"><h1>💪 운동 수정</h1></div>
+
+<form action="/exercises/<%= exercise._id %>?_method=PUT" method="POST" class="form-card">
+  <label>운동 이름 <span class="req">*</span>
+    <input type="text" name="name" value="<%= exercise.name %>" required>
+  </label>
+  <div class="row">
+    <label>수행량 <span class="req">*</span>
+      <input type="number" name="amount" min="0" value="<%= exercise.amount %>" required>
+    </label>
+    <label>단위
+      <select name="unit">
+        <% ['분','회','세트'].forEach(u => { %>
+          <option value="<%= u %>" <%= exercise.unit === u ? 'selected' : '' %>><%= u %></option>
+        <% }); %>
+      </select>
+    </label>
+  </div>
+  <label>수행 날짜
+    <input type="date" name="performedAt" value="<%= new Date(exercise.performedAt).toISOString().slice(0,10) %>">
+  </label>
+  <label>메모
+    <textarea name="memo" rows="2"><%= exercise.memo || '' %></textarea>
+  </label>
+  <div class="form-actions">
+    <a href="/exercises" class="btn btn-cancel">취소</a>
+    <button type="submit" class="btn btn-primary">수정 완료</button>
+  </div>
+</form>
+
+<%- include('../partials/_footer') %>

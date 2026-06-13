@@ -1,0 +1,33 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head"><h1>💪 운동 추가</h1></div>
+
+<form action="/exercises/add" method="POST" class="form-card">
+  <label>운동 이름 <span class="req">*</span>
+    <input type="text" name="name" placeholder="예: 푸시업, 러닝" required>
+  </label>
+  <div class="row">
+    <label>수행량 <span class="req">*</span>
+      <input type="number" name="amount" min="0" placeholder="예: 30" required>
+    </label>
+    <label>단위
+      <select name="unit">
+        <option value="분">분 (시간)</option>
+        <option value="회">회 (횟수)</option>
+        <option value="세트">세트</option>
+      </select>
+    </label>
+  </div>
+  <label>수행 날짜
+    <input type="date" name="performedAt">
+  </label>
+  <label>메모
+    <textarea name="memo" rows="2" placeholder="간단한 메모 (선택)"></textarea>
+  </label>
+  <div class="form-actions">
+    <a href="/exercises" class="btn btn-cancel">취소</a>
+    <button type="submit" class="btn btn-primary">저장</button>
+  </div>
+</form>
+
+<%- include('../partials/_footer') %>

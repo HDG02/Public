@@ -1,0 +1,40 @@
+<%- include('../partials/_header') %>
+
+<div class="page-head">
+  <h1>🍚 식단 기록</h1>
+  <a href="/meals/add" class="btn btn-primary">+ 식단 추가</a>
+</div>
+
+<% if (meals.length === 0) { %>
+  <p class="empty">아직 기록된 식단이 없습니다. 첫 식단을 추가해 보세요!</p>
+<% } else { %>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>날짜</th>
+      <th>끼니</th>
+      <th>음식</th>
+      <th>메모</th>
+      <th>관리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% meals.forEach(meal => { %>
+    <tr>
+      <td><%= new Date(meal.eatenAt).toLocaleDateString('ko-KR') %></td>
+      <td><span class="badge"><%= meal.mealType %></span></td>
+      <td><%= meal.food %></td>
+      <td class="memo"><%= meal.memo || '-' %></td>
+      <td class="actions">
+        <a href="/meals/<%= meal._id %>" class="btn btn-edit">수정</a>
+        <form action="/meals/<%= meal._id %>?_method=DELETE" method="POST" onsubmit="return confirm('삭제하시겠습니까?');">
+          <button type="submit" class="btn btn-delete">삭제</button>
+        </form>
+      </td>
+    </tr>
+    <% }); %>
+  </tbody>
+</table>
+<% } %>
+
+<%- include('../partials/_footer') %>
